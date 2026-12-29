@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Map: see where your project is, inside Claude Code</title>
+<meta name="description" content="A free panel for Claude Code. It shows what Claude is doing now, what comes next, how long is left, and how the whole project fits together.">
+<meta name="theme-color" content="#ffc72c">
+<link rel="canonical" href="https://getprojectmap.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://getprojectmap.github.io/">
+<meta property="og:title" content="Project Map for Claude Code">
+<meta property="og:description" content="See what Claude is doing now, what comes next, and how long is left. Free.">
+<meta property="og:image" content="https://getprojectmap.github.io/card.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Project Map panel beside a Claude Code chat">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@utkaxh">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="over-800.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Over;font-weight:600;src:url(over-600.woff2);font-display:swap}
+@font-face{font-family:Over;font-weight:800;src:url(over-800.woff2);font-display:swap}
+@font-face{font-family:Mono;font-weight:400;src:url(mono-400.woff2);font-display:swap}
+@font-face{font-family:Mono;font-weight:700;src:url(mono-700.woff2);font-display:swap}
+:root{--sign:#ffc72c;--ink:#17150f;--term:#1c1b18;--say:#ecebe6;--dim:#a19e94;--now:#d77757;--done:#4eba65;--you:#b1b9f9;--road:22px;--gut:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--sign);color:var(--ink);font:600 19px/1.5 Over,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;letter-spacing:-.03em;line-height:.98;text-wrap:balance}
+h1{font-size:clamp(50px,6.5vw,96px)}
+h2{font-size:clamp(34px,4.2vw,58px);line-height:1.02}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:2px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left;padding:0}
+:focus-visible{outline:4px solid var(--ink);outline-offset:4px;border-radius:4px}
+.dark :focus-visible{outline-color:var(--sign)}
+.wrap{max-width:1360px;margin:0 auto;padding-inline:var(--gut)}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:26px}
+.logo{font-weight:800;font-size:25px;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:9px}
+.logo i{width:17px;height:17px;background:var(--now);border:3px solid var(--ink);margin-top:-5px}
+header nav{display:flex;gap:26px}
+.hero{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:24px clamp(28px,4vw,64px);align-items:end;padding-block:clamp(18px,3.4vw,48px) 44px}
+.hero p{font-size:21px;margin-bottom:22px;max-width:34em}
+.cmd{display:flex;align-items:stretch;background:var(--term);color:var(--say);border-radius:12px;overflow:hidden;max-width:100%}
+.cmd code{font:400 15px/1.5 Mono,monospace;padding:15px 18px 14px;flex:1;min-width:0;overflow-wrap:anywhere}
+.cmd code span{white-space:nowrap}
+.cmd button{background:var(--ink);color:var(--sign);border-left:2px solid #3a372f;padding:4px 20px 0;min-width:92px;text-align:center;font-size:17px}
+.cmd button:hover{background:#000}
+.film{position:relative}
+.film video{display:block;width:100%;aspect-ratio:16/9;background:var(--term);border:clamp(6px,.9vw,12px) solid var(--ink);border-radius:clamp(16px,2.2vw,30px)}
+.film button{position:absolute;right:clamp(16px,2.4vw,34px);bottom:clamp(16px,2.4vw,34px);background:var(--ink);color:#fff;border:3px solid var(--sign);border-radius:12px;padding:10px 18px 6px}
+.film button:hover{background:#000}
+
+/* the road: the page is a project map */
+.trip{position:relative;display:grid;grid-template-columns:var(--road) minmax(0,1fr) minmax(0,520px);column-gap:clamp(34px,5.4vw,84px);padding-left:clamp(12px,3vw,46px)}
+.road{position:relative;background:var(--ink);grid-row:1/9;grid-column:1;margin-bottom:-6px}
+.mk{position:sticky;top:46vh;width:46px;height:46px;margin-left:-12px;background:var(--now);border:7px solid var(--ink);z-index:3}
+.road b{position:absolute;left:-9px;width:40px;height:40px;border-radius:50%;background:#fff;border:8px solid var(--ink);z-index:2;transform:translateY(-50%);display:grid;place-items:center}
+.road b svg{width:24px;height:24px;opacity:0}
+.road b.ok{background:#1f8a43}.road b.ok svg{opacity:1}
+.stop{grid-column:2;min-height:78vh;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.stop p{max-width:29em;font-size:21px}
+.side{grid-column:3;grid-row:1/9;position:relative}
+.panel{position:sticky;top:max(20px,calc(50vh - 370px));background:var(--term);color:var(--say);border-radius:18px;font:400 15px/1.6 Mono,monospace;height:min(740px,calc(100vh - 40px));overflow:hidden;font-variant-ligatures:none}
+.scr{height:100%;overflow:auto;padding:24px 28px;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+.panel .t{color:var(--now);font-weight:700}.d{color:var(--dim)}.o{color:var(--now)}.g{color:var(--done)}s{color:var(--dim)}.y{color:var(--you)}.panel b{font-weight:700}
+.bar{height:4px;background:#4b4840;margin:20px 0 9px;border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;background:var(--now);transform-origin:0 0;transition:transform .5s cubic-bezier(.3,.9,.3,1)}
+.list{margin:18px 0}
+.r{display:flex;justify-content:space-between;gap:12px;width:100%}
+.r span:last-child{flex:none}
+.m{display:inline-block;width:1.25em;text-align:center;margin-right:.35em}
+.st{padding-left:2.6em}
+.panel section{margin-top:18px}
+.panel pre{font:inherit;line-height:1.3;overflow:hidden}
+.kv{display:grid;grid-template-columns:8.5em 1fr;padding-left:1.4em}
+.in{padding-left:1.4em}
+
+.sign{background:var(--term);color:#fff;border-radius:44px;padding:14px;position:relative;z-index:4}
+.sign>div{border:6px solid var(--sign);border-radius:32px;padding:clamp(28px,5vw,76px)}
+.sign h2{font-size:clamp(38px,5.6vw,84px);margin-bottom:34px}
+.sign ol{list-style:none;padding:0;display:grid;gap:30px;counter-reset:n}
+.sign li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:0 18px;counter-increment:n;font-size:21px}
+.sign li:before{content:counter(n);background:var(--sign);color:var(--ink);font-weight:800;font-size:26px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;padding-top:5px}
+.sign li>div{padding-top:8px}
+.sign kbd{font:400 .82em Mono,monospace;border:2px solid #6b6758;border-bottom-width:4px;border-radius:7px;padding:2px 9px 1px}
+.sign .cmd{margin-top:14px;background:#000;max-width:800px}
+.sign code{font-family:Mono,monospace;font-size:.86em}
+.sign .cmd code{font-size:16px}
+.alt{margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:26px 60px;color:#dcd9cf;font-size:18px}
+.alt strong{color:var(--sign);display:block}
+.posts{display:flex;justify-content:space-between;padding-inline:17%}.posts i{width:26px;height:120px;background:#4a4336;border-left:6px solid #6a604d}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:34px clamp(28px,5vw,80px);padding-block:44px 90px}
+.ask dl{display:grid;gap:30px}
+.ask dt{font-weight:800;font-size:24px;letter-spacing:-.015em;line-height:1.25}
+.ask dd{margin:5px 0 0;max-width:36em}
+.ask code{font-family:Mono,monospace;font-size:.86em}
+footer{background:var(--ink);color:#e9e5d8;font-size:17px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 34px;padding-block:32px 26px}
+footer span:first-child{margin-right:auto}
+@media (max-width:1020px){
+ .hero,.ask{grid-template-columns:minmax(0,1fr);align-items:start}
+ .trip{grid-template-columns:var(--road) minmax(0,1fr);column-gap:30px;padding-left:10px}
+ .side{grid-column:1/3;grid-row:1;height:auto;position:sticky;top:10px;z-index:5;margin:0 0 0 -10px}
+ .panel{position:static;height:min(43vh,372px);font-size:13px;border-radius:14px;box-shadow:0 0 0 10px var(--sign)}
+ .scr{padding:15px 17px}.list{margin:10px 0}.bar{margin:9px 0 5px}
+ .road{grid-row:2/9;grid-column:1}.stop{grid-column:2;min-height:64vh}
+ .mk{top:72vh}
+ .stop p{font-size:19px}
+ .sign{border-radius:30px;padding:10px}.sign>div{border-radius:22px;border-width:5px}
+}
+@media (max-width:520px){.sign .cmd{flex-direction:column}.sign .cmd button{border-left:0;border-top:2px solid #3a372f;padding:11px 20px 7px}.sign>div{padding:26px 20px}header nav{gap:18px;font-size:17px}.hero p{font-size:19px}.cmd code{font-size:13.5px;padding-inline:14px}.sign .cmd code{font-size:13.5px}.cmd button{min-width:72px;padding-inline:12px}.sign li{grid-template-columns:46px minmax(0,1fr);gap:0 12px;font-size:19px}.sign li:before{width:40px;height:40px;font-size:22px}}
+@media (max-width:385px){.panel{font-size:11.4px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="logo" href="#top" id="top">Project Map<i></i></a><nav><a href="#install">Install</a><a href="https://github.com/utkarshalpha/project-map">GitHub</a></nav></header>
+<main>
+<div class="hero">
+ <h1>Know where your project is</h1>
+ <div><p>Project Map is a free panel for Claude Code. It shows what Claude is doing now, what comes next, how long is left, and how the whole project fits together.</p>
+ <div class="cmd dark"><code><span>/plugin install</span> <span>project-map</span> <span>--marketplace</span> <span>utkarshalpha/project-map</span></code><button type="button" data-copy>Copy</button></div></div>
+</div>
+<div class="film"><video id="film" src="film.mp4" poster="poster.jpg" muted loop playsinline preload="metadata" aria-label="A 30 second film. A request is typed, text floods the screen, then the typing cursor jumps out and becomes a marker that travels a map of the project. The map folds into a panel beside the chat."></video><button type="button" id="snd">Play with sound</button></div>
+
+<div class="trip" id="trip">
+ <div class="road" aria-hidden="true"><div class="mk"></div></div>
+ <div class="side"><div class="panel dark"><div class="scr" id="scr" role="region" aria-label="The panel, live. Click a stage or a heading to fold it." tabindex="0"></div></div></div>
+ <article class="stop"><h2>The plan draws itself</h2><p>Ask Claude to build, fix or plan something. Before it starts, the steps show up beside your chat, each with a guess of the time it needs.</p></article>
+ <article class="stop"><h2>Every step ticks off</h2><p>You see what is happening now and what comes next. If a guess was too short, the map says so.</p></article>
+ <article class="stop"><h2>The clock waits when you do</h2><p>When Claude needs your answer, the map says it is waiting for you, and the time stands still. Lunch does not count as work.</p></article>
+ <article class="stop"><h2>The whole project on one page</h2><p>Below the steps you find the life cycle, how the parts connect, and what each part is built with. Click a heading to fold it.</p></article>
+ <article class="stop"><h2>Done, and how long it took</h2><p>Every stage keeps the time Claude really worked on it.</p></article>
+</div>
+
+<div class="sign dark" id="install"><div>
+ <h2>Put it in your Claude Code</h2>
+ <ol>
+  <li><div>Open Claude Code in a terminal and paste this:<div class="cmd"><code><span>/plugin install</span> <span>project-map</span> <span>--marketplace</span> <span>utkarshalpha/project-map</span></code><button type="button" data-copy>Copy</button></div></div></li>
+  <li><div>Press <kbd>y</kbd> to add it, then choose where to install it: “user” means all your projects.</div></li>
+  <li><div>Ask Claude for something with a few steps. The map opens by itself. Type <code>/map</code> to hide it or bring it back.</div></li>
+ </ol>
+ <div class="alt"><div><strong>Not inside Claude Code yet?</strong>Run <code>claude plugin install project-map --marketplace utkarshalpha/project-map</code> in any terminal.</div><div><strong>Using the desktop app?</strong>Click + beside the prompt box, then Plugins, then Add marketplace. Enter <code>utkarshalpha/project-map</code> and add the plugin.</div></div>
+</div></div>
+<div class="posts" aria-hidden="true"><i></i><i></i></div>
+
+<section class="ask"><h2>Good to know</h2><dl>
+ <div><dt>What does it cost?</dt><dd>Nothing. It is open source under the MIT licence. It does use a little of your Claude plan: Claude writes the plan once, and after that each step is a message of about ten words.</dd></div>
+ <div><dt>Does it send my work anywhere?</dt><dd>No, it sends nothing by itself. The map is one small file in Claude Code’s own temporary folder on your computer.</dd></div>
+ <div><dt>What if my window is narrow?</dt><dd>One line under the prompt shows the current stage. Make the window wider, or type <code>/map</code>, to see the panel.</dd></div>
+ <div><dt>Where has it been tested?</dt><dd>In the terminal on Windows, with Claude Code 2.1.358. Nobody has tried it on a Mac or in the desktop app yet. If something looks wrong on yours, <a href="https://github.com/utkarshalpha/project-map/issues">tell me on GitHub</a> or <a href="https://x.com/utkaxh">on X</a>.</dd></div>
+ <div><dt>How do I remove it?</dt><dd>Run <code>claude plugin uninstall project-map</code> in a terminal.</dd></div>
+</dl></section>
+</main></div>
+<footer><div class="wrap"><span>Made by Utkarsh Tiwari, <a href="https://x.com/utkaxh">@utkaxh on X</a>. Not an Anthropic product.</span><a href="https://github.com/utkarshalpha/project-map">Code on GitHub</a><a href="FONT-LICENSES.txt">Font licences</a><span>Film music: Deep Urban, Mixkit</span></div></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* the same page the real panel draws, at five moments of one project */
+const plan=(now,side,steps,rest)=>({now,side,steps,rest});
+const N=['Plan','Design','Build','Test','Launch'],MIN=['4','9','22','6','2'];
+const ST=[
+ {line:'0 of 5 done · about 43 min left',p:.05,at:0,side:'4 min left',life:'Plan',steps:[['now','Ask what the salon needs'],['next','List the pages']]},
+ {line:'2 of 5 done · about 19 min left',p:.53,at:2,side:'11 min left',life:'Build',steps:[['done','Booking page'],['done','Free time slots'],['now','Send reminders']]},
+ {line:'3 of 5 done · waiting for you',p:.67,at:3,side:'your turn',you:1,life:'Build',steps:[['done','Book a visit'],['you','Say yes to a real test payment']]},
+ {line:'3 of 5 done · about 5 min left',p:.73,at:3,side:'3 min left',life:'Build',low:1,steps:[['done','Book a visit'],['done','Take a test payment'],['now','Try it on a phone']]},
+ {line:'All done · took 43 min',p:1,at:5,life:'Launch',steps:[]}];
+const MK={done:['✓','g'],now:['■','o'],next:['□',''],you:['■','y']},m=s=>`<span class="m ${MK[s][1]}">${MK[s][0]}</span>`;
+let cur=-1;const fold={};
+function draw(){const s=ST[cur];
+ const rows=N.map((n,i)=>{const state=i<s.at?'done':i>s.at?'next':s.you?'you':'now',live=i===s.at,open=live&&!fold.steps;
+  const line=`${m(state)}${live?`<b>${n}</b>`:state==='done'?`<s>${n}</s>`:n}`,side=state==='done'?`<span class="d">took ${MIN[i]} min</span>`:live?`<span class="${s.you?'y':'d'}">${s.side}</span>`:`<span class="d">about ${MIN[i]} min</span>`;
+  return (live?`<button class="r" data-f="steps" aria-expanded="${open}"><span>${line}</span>${side}</button>`:`<div class="r"><span>${line}</span>${side}</div>`)+(open?s.steps.map(([a,b])=>`<div class="st">${m(a)}${a==='now'||a==='you'?`<b>${b}</b>`:a==='done'?`<s>${b}</s>`:b}</div>`).join(''):'')}).join('');
+ const sec=(k,t,h)=>`<section id="p-${k}"><button data-f="${k}" aria-expanded="${!fold[k]}"><b>${fold[k]?'▸':'▾'} ${t}</b></button>${fold[k]?'':h}</section>`;
+ $('#scr').innerHTML=`<div class="t">✻ Booking app</div><div class="d">Online booking for a hair salon</div><div class="bar"><i style="transform:scaleX(${s.p})"></i></div><div>${s.line}</div><div class="list">${rows}</div>`
+ +sec('life','Life cycle',`<div class="in">${['Idea','Plan','Design','Build','Launch'].map(x=>x===s.life?`<b class="o">${x}</b>`:`<span class="d">${x}</span>`).join('<span class="d"> → </span>')}</div>`)
+ +sec('how','How it works',`<pre>┌─────────┐  ┌────────┐  ┌──────────┐
+│ Website │─►│ Server │─►│ Calendar │
+└─────────┘  └───┬────┘  └──────────┘
+                 ▼
+           ┌───────────┐
+           │ Reminders │
+           └───────────┘</pre>`)
+ +sec('with','Built with',[['Website','React'],['Server','Node'],['Calendar','Postgres'],['Reminders','Email']].map(([a,b])=>`<div class="kv"><span class="d">${a}</span><span>${b}</span></div>`).join(''));
+}
+function go(i){if(i===cur)return;cur=i;fold.steps=false;draw();const c=$('#scr');c.scrollTo({top:ST[i].low&&c.scrollHeight-c.clientHeight>30?Math.max(0,$('#p-life').offsetTop-c.offsetTop-14):0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+$('#scr').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const k=b.dataset.f;fold[k]=!fold[k];draw();$(`[data-f="${k}"]`)?.focus({preventScroll:true})});
+/* stops on the road, ticked as the marker passes them */
+const road=$('.road'),mk=$('.mk'),stops=$$('.stop'),dots=stops.map(()=>{const b=document.createElement('b');b.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 12.5l5 5L19.5 7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';road.append(b);return b});
+const place=()=>{const r=road.getBoundingClientRect();stops.forEach((s,i)=>{const h=s.firstElementChild.getBoundingClientRect();dots[i].style.top=h.top+h.height/2-r.top+'px'});on()};
+let busy=false;const on=()=>{busy=false;const y=mk.getBoundingClientRect().top+23;let at=0;dots.forEach((d,i)=>{const t=d.getBoundingClientRect(),c=t.top+t.height/2;d.classList.toggle('ok',c<y-34);if(c-innerHeight*.24<y)at=i});go(at)};
+addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(on)}},{passive:true});addEventListener('resize',place);draw.call(cur=0);place();document.fonts?.ready.then(place);
+/* copy */
+$$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const c=b.previousElementSibling;try{await navigator.clipboard.writeText(c.textContent);b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(c);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Press Ctrl+C'}setTimeout(()=>b.textContent='Copy',2200)}));
+/* the film: silent by itself, from the start with sound when asked */
+const v=$('#film'),snd=$('#snd');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver(([e])=>{e.isIntersecting?v.play().catch(()=>{}):v.pause()},{threshold:.25}).observe(v);
+snd.addEventListener('click',()=>{if(v.muted){v.muted=false;v.currentTime=0;v.play();snd.textContent='Sound off'}else{v.muted=true;snd.textContent='Play with sound'}});
+</script>
+</body></html>
