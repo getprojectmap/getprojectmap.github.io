@@ -116,12 +116,12 @@ footer span:first-child{margin-right:auto}
 </head>
 <body>
 <div class="wrap">
-<header><a class="logo" href="#top" id="top">Project Map<i></i></a><nav><a href="#install">Install</a><a href="https://github.com/utkarshalpha/project-map">GitHub</a></nav></header>
+<header><a class="logo" href="#top" id="top">Project Map<i></i></a><nav><a href="#install">Install</a><a href="https://github.com/getprojectmap/project-map">GitHub</a></nav></header>
 <main>
 <div class="hero">
  <h1>Know where your project is</h1>
  <div><p>Project Map is a free panel for Claude Code. It shows what Claude is doing now, what comes next, how long is left, and how the whole project fits together.</p>
- <div class="cmd dark"><code><span>/plugin install</span> <span>project-map</span> <span>--marketplace</span> <span>utkarshalpha/project-map</span></code><button type="button" data-copy>Copy</button></div></div>
+ <div class="cmd dark"><code><span>/plugin install</span> <span>project-map</span> <span>--marketplace</span> <span>getprojectmap/project-map</span></code><button type="button" data-copy>Copy</button></div></div>
 </div>
 <div class="film"><video id="film" src="film.mp4" poster="poster.jpg" muted loop playsinline preload="metadata" aria-label="A 30 second film. A request is typed, text floods the screen, then the typing cursor jumps out and becomes a marker that travels a map of the project. The map folds into a panel beside the chat."></video><button type="button" id="snd">Play with sound</button></div>
 
@@ -138,11 +138,11 @@ footer span:first-child{margin-right:auto}
 <div class="sign dark" id="install"><div>
  <h2>Put it in your Claude Code</h2>
  <ol>
-  <li><div>Open Claude Code in a terminal and paste this:<div class="cmd"><code><span>/plugin install</span> <span>project-map</span> <span>--marketplace</span> <span>utkarshalpha/project-map</span></code><button type="button" data-copy>Copy</button></div></div></li>
+  <li><div>Open Claude Code in a terminal and paste this:<div class="cmd"><code><span>/plugin install</span> <span>project-map</span> <span>--marketplace</span> <span>getprojectmap/project-map</span></code><button type="button" data-copy>Copy</button></div></div></li>
   <li><div>Press <kbd>y</kbd> to add it, then choose where to install it: “user” means all your projects.</div></li>
   <li><div>Ask Claude for something with a few steps. The map opens by itself. Type <code>/map</code> to hide it or bring it back.</div></li>
  </ol>
- <div class="alt"><div><strong>Not inside Claude Code yet?</strong>Run <code>claude plugin install project-map --marketplace utkarshalpha/project-map</code> in any terminal.</div><div><strong>Using the desktop app?</strong>Click + beside the prompt box, then Plugins, then Add marketplace. Enter <code>utkarshalpha/project-map</code> and add the plugin.</div></div>
+ <div class="alt"><div><strong>Not inside Claude Code yet?</strong>Run <code>claude plugin install project-map --marketplace getprojectmap/project-map</code> in any terminal.</div><div><strong>Using the desktop app?</strong>Click + beside the prompt box, then Plugins, then Add marketplace. Enter <code>getprojectmap/project-map</code> and add the plugin.</div></div>
 </div></div>
 <div class="posts" aria-hidden="true"><i></i><i></i></div>
 
@@ -150,15 +150,14 @@ footer span:first-child{margin-right:auto}
  <div><dt>What does it cost?</dt><dd>Nothing. It is open source under the MIT licence. It does use a little of your Claude plan: Claude writes the plan once, and after that each step is a message of about ten words.</dd></div>
  <div><dt>Does it send my work anywhere?</dt><dd>No, it sends nothing by itself. The map is one small file in Claude Code’s own temporary folder on your computer.</dd></div>
  <div><dt>What if my window is narrow?</dt><dd>One line under the prompt shows the current stage. Make the window wider, or type <code>/map</code>, to see the panel.</dd></div>
- <div><dt>Where has it been tested?</dt><dd>In the terminal on Windows, with Claude Code 2.1.358. Nobody has tried it on a Mac or in the desktop app yet. If something looks wrong on yours, <a href="https://github.com/utkarshalpha/project-map/issues">tell me on GitHub</a> or <a href="https://x.com/utkaxh">on X</a>.</dd></div>
+ <div><dt>Where has it been tested?</dt><dd>In the terminal on Windows, with Claude Code 2.1.358. Nobody has tried it on a Mac or in the desktop app yet. If something looks wrong on yours, <a href="https://github.com/getprojectmap/project-map/issues">tell me on GitHub</a> or <a href="https://x.com/utkaxh">on X</a>.</dd></div>
  <div><dt>How do I remove it?</dt><dd>Run <code>claude plugin uninstall project-map</code> in a terminal.</dd></div>
 </dl></section>
 </main></div>
-<footer><div class="wrap"><span>Made by Utkarsh Tiwari, <a href="https://x.com/utkaxh">@utkaxh on X</a>. Not an Anthropic product.</span><a href="https://github.com/utkarshalpha/project-map">Code on GitHub</a><a href="FONT-LICENSES.txt">Font licences</a><span>Film music: Deep Urban, Mixkit</span></div></footer>
+<footer><div class="wrap"><span>Made by Utkarsh Tiwari, <a href="https://x.com/utkaxh">@utkaxh on X</a>. Not an Anthropic product.</span><a href="https://github.com/getprojectmap/project-map">Code on GitHub</a><a href="FONT-LICENSES.txt">Font licences</a><span>Film music: Deep Urban, Mixkit</span></div></footer>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* the same page the real panel draws, at five moments of one project */
-const plan=(now,side,steps,rest)=>({now,side,steps,rest});
 const N=['Plan','Design','Build','Test','Launch'],MIN=['4','9','22','6','2'];
 const ST=[
  {line:'0 of 5 done · about 43 min left',p:.05,at:0,side:'4 min left',life:'Plan',steps:[['now','Ask what the salon needs'],['next','List the pages']]},
