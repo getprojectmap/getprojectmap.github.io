@@ -140,7 +140,7 @@ footer span:first-child{margin-right:auto}
  <ol>
   <li><div>Open Claude Code in a terminal and paste this:<div class="cmd"><code><span>/plugin install</span> <span>project-map</span> <span>--marketplace</span> <span>getprojectmap/project-map</span></code><button type="button" data-copy>Copy</button></div></div></li>
   <li><div>Press <kbd>y</kbd> to add it, then choose where to install it: “user” means all your projects.</div></li>
-  <li><div>Ask Claude for something with a few steps. The map opens by itself. Type <code>/map</code> to hide it or bring it back.</div></li>
+  <li><div>The panel opens. Tell Claude what you want to do, in your own words, and the steps show up by themselves. Already in the middle of a chat? Type <code>/reload-plugins</code> and carry on: your next message brings the work of that chat in. <code>/map</code> hides the panel or brings it back.</div></li>
  </ol>
  <div class="alt"><div><strong>Not inside Claude Code yet?</strong>Run <code>claude plugin install project-map --marketplace getprojectmap/project-map</code> in any terminal.</div><div><strong>Using the desktop app?</strong>Click + beside the prompt box, then Plugins, then Add marketplace. Enter <code>getprojectmap/project-map</code> and add the plugin.</div></div>
 </div></div>
@@ -148,8 +148,9 @@ footer span:first-child{margin-right:auto}
 
 <section class="ask"><h2>Good to know</h2><dl>
  <div><dt>What does it cost?</dt><dd>Nothing. It is open source under the MIT licence. It does use a little of your Claude plan: Claude writes the plan once, and after that each step is a message of about ten words.</dd></div>
- <div><dt>Does it send my work anywhere?</dt><dd>No, it sends nothing by itself. The map is one small file in Claude Code’s own temporary folder on your computer.</dd></div>
- <div><dt>What if my window is narrow?</dt><dd>One line under the prompt shows the current stage. Make the window wider, or type <code>/map</code>, to see the panel.</dd></div>
+ <div><dt>Does it send my work anywhere?</dt><dd>No, it sends nothing by itself. The map stays on your computer, with the chat it belongs to.</dd></div>
+ <div><dt>What if I close the chat?</dt><dd>Open it again and the map is back at the same step, even after a crash or when you left the chat in the background. The time in between is not counted.</dd></div>
+ <div><dt>What if my window is narrow?</dt><dd>The panel stays out of the way, and one line under the prompt shows the current stage. Make the window wider, or type <code>/map</code>, to see the panel.</dd></div>
  <div><dt>Where has it been tested?</dt><dd>In the terminal on Windows, with Claude Code 2.1.358. Nobody has tried it on a Mac or in the desktop app yet. If something looks wrong on yours, <a href="https://github.com/getprojectmap/project-map/issues">tell me on GitHub</a> or <a href="https://x.com/utkaxh">on X</a>.</dd></div>
  <div><dt>How do I remove it?</dt><dd>Run <code>claude plugin uninstall project-map</code> in a terminal.</dd></div>
 </dl></section>
